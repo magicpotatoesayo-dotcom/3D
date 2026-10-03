@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>محاكاة ثلاثية الأبعاد لمجفف الهواء Silicair</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9edf0;--panel:#fff;--line:#c5cfd6;--tx:#14212a;--mut:#56676f;--wet:#c47a08;--dry:#0a87a3;--exh:#7c8991;--ok:#1f9d63;--bad:#c9483b;--p2:#d29a2b;--p3:#c9584a;--p5:#3b82c4;--p6:#7a6bd0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1318;--panel:#151e25;--line:#2b3a45;--tx:#e5edf2;--mut:#93a5b0;--wet:#e8a236;--dry:#3fc4dd;--exh:#8b99a2;--ok:#3cc98a;--bad:#e86a5c}}
+:root[data-theme="dark"]{--bg:#0d1318;--panel:#151e25;--line:#2b3a45;--tx:#e5edf2;--mut:#93a5b0;--wet:#e8a236;--dry:#3fc4dd;--exh:#8b99a2;--ok:#3cc98a;--bad:#e86a5c}
+*{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'IBM Plex Sans Arabic','Noto Sans Arabic',Tahoma,sans-serif;line-height:1.7}
+main{max-width:1180px;margin:0 auto;padding:20px 16px 32px}
+h1{font-size:24px;margin:0 0 4px;font-weight:600}
+.lead{color:var(--mut);font-size:14px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.cv{position:relative;aspect-ratio:16/10;min-height:300px;border-radius:8px;overflow:hidden;background:linear-gradient(var(--bg),var(--panel));direction:ltr;touch-action:none}
+.cv canvas{display:block;width:100%;height:100%}
+.cv p{position:absolute;inset:auto 0 0 0;margin:0;padding:6px 10px;font-size:11px;color:var(--mut);text-align:center;pointer-events:none}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--mut);margin-top:8px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:5px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+button{font:inherit;font-size:13px;color:var(--tx);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 12px;cursor:pointer}
+button:hover{border-color:var(--mut)}
+button:focus-visible{outline:2px solid var(--dry);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--tx);color:var(--panel);border-color:var(--tx)}
+.sp{display:flex;gap:4px;margin-inline-start:auto}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;position:relative;direction:ltr;margin:12px 0 4px}
+.bar i{display:block;height:100%}
+.mk{position:absolute;top:-3px;width:3px;height:18px;background:var(--tx);border-radius:2px}
+.stat{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.stat div{border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.stat b{display:block;font-size:20px;font-weight:600;direction:ltr;text-align:right}
+.stat span{font-size:12px;color:var(--mut)}
+.now{font-size:17px;font-weight:600;margin:0}
+.desc{font-size:13px;color:var(--mut);margin:4px 0 0}
+ol{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+li button{width:100%;text-align:right;display:flex;gap:10px;align-items:flex-start;padding:7px 10px}
+li .n{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#fff;margin-top:2px}
+li small{display:block;color:var(--mut);font-size:12px;line-height:1.5}
+li button.act{border-color:var(--tx);background:color-mix(in srgb,var(--tx) 7%,var(--panel))}
+li button.base{border-style:dashed}
+</style>
+</head>
+<body>
+<main>
+<h1>محاكاة ثلاثية الأبعاد لمجفف الهواء Silicair</h1>
+<p class="lead">برجان من جل السيليكا يتبادلان التجفيف والتجديد. دوّر المجسم بالسحب وكبّره بعجلة الفأرة، وراقب حبيبات الجل تتشبع بالرطوبة ثم تجف.</p>
+<div class="grid">
+<section class="box" aria-label="المجسم ثلاثي الأبعاد">
+<div class="cv" id="cv"><p>اسحب للتدوير · عجلة الفأرة أو القرص للتكبير</p></div>
+<div class="leg"><span><i style="background:var(--wet)"></i>هواء رطب / جل مشبع</span><span><i style="background:var(--dry)"></i>هواء جاف</span><span><i style="background:var(--exh)"></i>تصريف للجو</span><span><i style="background:var(--ok)"></i>صمام مفتوح</span><span><i style="background:var(--bad)"></i>صمام مغلق</span></div>
+<div class="bar" id="bar"></div>
+<div style="direction:ltr;display:flex;justify-content:space-between;font-size:11px;color:var(--mut)"><span>0:00</span><span>نصف الدورة 4:55</span></div>
+<div class="ctrl">
+<button id="pp"></button><button id="rs">إعادة</button>
+<span id="cm" role="group" aria-label="زاوية الكاميرا" style="display:flex;gap:4px"></span>
+<div class="sp" id="sp" role="group" aria-label="سرعة المحاكاة"></div>
+</div>
+</section>
+<section class="box" aria-live="polite">
+<p class="now" id="now"></p>
+<p class="desc" id="desc"></p>
+<div class="stat">
+<div><b id="dp"></b><span>نقطة الندى عند الخرج (°C)</span></div>
+<div><b id="tm"></b><span>الزمن في نصف الدورة</span></div>
+<div><b id="sx"></b><span id="sxl"></span></div>
+<div><b id="sy"></b><span id="syl"></span></div>
+</div>
+<ol id="st"></ol>
+</section>
+</div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const H=295,$=id=>document.getElementById(id),f=(n,d=1)=>n.toFixed(d);
+const ST=[
+{n:1,c:'var(--dry)',t:'الامتزاز',s:'البرج المُجفِّف يمتص الرطوبة عند 7.2 بار (دائماً)',go:0},
+{n:2,c:'var(--p2)',t:'تفريغ الضغط',s:'من 7.2 إلى 1 بار خلال 15 ثانية',go:0},
+{n:3,c:'var(--p3)',t:'التفريغ النهائي',s:'حتى الضغط الجوي، مدة 210 ثوانٍ',go:15},
+{n:4,c:'var(--p2)',t:'التجديد',s:'هواء جاف عبر RO-01 يسحب الرطوبة من الجل',go:15},
+{n:5,c:'var(--p5)',t:'إعادة الضغط',s:'من 0 إلى 7.2 بار ببطء خلال 68 ثانية',go:225},
+{n:6,c:'var(--p6)',t:'الانعكاس',s:'تساوي الضغط ثم تبادل البرجين (2 ثانية)',go:293}];
+const TXT={
+2:['المرحلة 2: تفريغ الضغط','يُفتح الصمام XV03 للبرج المشبع فينخفض ضغطه تدريجياً دون صدمة، بينما البرج الآخر يواصل التجفيف.'],
+3:['المرحلتان 3 و4: تفريغ نهائي وتجديد','يُفتح XV04 أيضاً فيصل البرج إلى الضغط الجوي، ويمر هواء جاف عبر RO-01 من الأعلى نزولاً فيُخرج الرطوبة من الجل (تتحول الحبيبات من الأعلى إلى الأسفل).'],
+5:['المرحلة 5: إعادة الضغط','تُغلق صمامات التفريغ ويدخل هواء الشبكة ببطء حتى 7.2 بار. الصعود التدريجي يحمي حبيبات الجل من التحطم.'],
+6:['المرحلة 6: الانعكاس','البرجان عند الضغط نفسه تقريباً. يُفتح صمام الدخول للبرج المُجدَّد ثم يتبادل البرجان الأدوار وتبدأ الدورة من جديد.']};
+let t=0,dry='B',speed=10,play=true,last=0,G=null;
+const ph=t=>t<15?2:t<225?3:t<293?5:6;
+const sats=t=>[.05+.85*t/H,t<15?.9:t<225?.9-.85*(t-15)/210:.05];
+const pY=t=>t<15?7.2-6.2*t/15:t<25?1-(t-15)/10:t<225?0:t<293?7.2*(t-225)/68:7.2;
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+
+/* ---------- 3D ---------- */
+function init3d(){
+const cv=$('cv'),xA=-2.2,xB=2.2,V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(42,1.6,.1,100);
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));cv.prepend(R.domElement);
+const ctl=new THREE.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.minDistance=6;ctl.maxDistance=24;ctl.maxPolarAngle=1.52;ctl.target.set(0,3,0);
+const view=(x,y,z)=>{cam.position.set(x,y,z);ctl.target.set(0,3,0);ctl.update()};view(7,6.5,13.5);
+new ResizeObserver(()=>{const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}).observe(cv);
+scene.add(new THREE.HemisphereLight(0xffffff,0x445566,.95));
+const dl=new THREE.DirectionalLight(0xffffff,1);dl.position.set(6,11,9);scene.add(dl);
+const dl2=new THREE.DirectionalLight(0xbfd8ff,.45);dl2.position.set(-7,5,-6);scene.add(dl2);
+const M=(c,m=.45,r=.5)=>new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:r});
+const steel=M(0x8b98a1),dark=M(0x33414b,.3,.6),PIPE={wet:M(0xc98a26),dry:M(0x2b9db8),exh:M(0x8b98a1)};
+const add=(m,x=0,y=0,z=0)=>{m.position.set(x,y,z);scene.add(m);return m};
+add(new THREE.Mesh(new THREE.BoxGeometry(12.6,.16,4),M(0x4b5a65,.2,.7)),0,-.08,.4);
+const grid=new THREE.GridHelper(20,20,0x778893,0x778893);grid.material.opacity=.18;grid.material.transparent=true;grid.position.y=-.17;scene.add(grid);
+/* labels */
+const LB=[];
+function label(ls,w,ch=64,cw=256){const c=document.createElement('canvas');c.width=cw;c.height=ch;const tex=new THREE.CanvasTexture(c);
+const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthTest:false,transparent:true}));sp.scale.set(w,w*ch/cw,1);sp.renderOrder=9;
+sp.set=l=>{sp.ls=l;const x=c.getContext('2d');x.clearRect(0,0,cw,ch);x.fillStyle='rgba(15,25,32,.88)';x.beginPath();x.roundRect?x.roundRect(2,2,cw-4,ch-4,12):x.rect(2,2,cw-4,ch-4);x.fill();x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';
+l.forEach((s,i)=>{x.font='600 '+Math.floor(ch/(l.length+.6))+'px "IBM Plex Sans Arabic",Tahoma,sans-serif';x.fillText(s,cw/2,ch*(i+.5)/l.length)});tex.needsUpdate=true};sp.set(ls);LB.push(sp);return sp}
+if(document.fonts)document.fonts.ready.then(()=>LB.forEach(s=>s.set(s.ls)));
+const lab=(ls,w,x,y,z,ch)=>add(label(ls,w,ch),x,y,z);
+/* pipes + flow particles */
+const seg={},PM=new THREE.PointsMaterial({size:.14,vertexColors:true,transparent:true,opacity:.95});
+const KC={wet:new THREE.Color(0xf0a52c),dry:new THREE.Color(0x45cbe6),exh:new THREE.Color(0xc4cfd6)};
+function cyl(a,b,r,m){const d=b.clone().sub(a),g=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),14),m);g.position.copy(a).add(b).multiplyScalar(.5);g.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());scene.add(g)}
+function pipe(p,k){p.forEach((q,i)=>{if(i)cyl(p[i-1],q,.1,PIPE[k]);const s=new THREE.Mesh(new THREE.SphereGeometry(.1,12,10),PIPE[k]);s.position.copy(q);scene.add(s)})}
+function setKind(s,k){s.kind=k;if(k==='grad')return;const c=s.g.attributes.color;for(let i=0;i<s.n;i++)KC[k].toArray(c.array,i*3);c.needsUpdate=true}
+function mk(id,p,k,np){const L=[0];for(let i=1;i<p.length;i++)L.push(L[i-1]+p[i].distanceTo(p[i-1]));const len=L[L.length-1],n=Math.max(4,Math.round(len*2.4));
+const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(n*3),3));
+const P=new THREE.Points(g,PM);P.frustumCulled=false;P.visible=false;scene.add(P);const s={p,L,len,n,g,P,rev:false,off:Math.random()*5};seg[id]=s;setKind(s,k);if(!np)pipe(p,k)}
+mk('in0',[V(-5.2,.3,1.6),V(xA,.3,1.6)],'wet');mk('in1',[V(xA,.3,1.6),V(xB,.3,1.6)],'wet');
+mk('inA',[V(xA,.3,1.6),V(xA,.3,0),V(xA,.62,0)],'wet');mk('inB',[V(xB,.3,1.6),V(xB,.3,0),V(xB,.62,0)],'wet');
+mk('oA',[V(xA,4.95,0),V(xA,5.9,0)],'dry');mk('oB',[V(xB,4.95,0),V(xB,5.9,0)],'dry');
+mk('d1',[V(xA,5.9,0),V(xB,5.9,0)],'dry');mk('d2',[V(xB,5.9,0),V(6.2,5.9,0)],'dry');
+mk('br',[V(xA,5.4,0),V(xA,5.4,-1),V(xB,5.4,-1),V(xB,5.4,0)],'dry');
+mk('eA1',[V(-2.9,1,0),V(-3.7,1,0)],'exh');mk('eA2',[V(-3.7,1,0),V(-4.6,1,0)],'exh');
+mk('eB1',[V(2.9,1,0),V(3.7,1,0)],'exh');mk('eB2',[V(3.7,1,0),V(4.6,1,0)],'exh');
+for(const[k,x]of[['A',xA],['B',xB]]){mk('n'+k,[V(x,.75,0),V(x,4.5,0)],'wet',1);mk('g'+k,[V(x,5.4,0),V(x,4.5,0)],'dry',1)}
+function at(s,d){let i=1;while(i<s.L.length-1&&s.L[i]<d)i++;const u=(d-s.L[i-1])/(s.L[i]-s.L[i-1]||1);return s.p[i-1].clone().lerp(s.p[i],u)}
+/* towers */
+const beds={},needles={},shells={},TL={},N=700,bg=new THREE.SphereGeometry(.07,6,5),tmp=new THREE.Color(),wetC=new THREE.Color(0xd98a12),dryC=new THREE.Color(0xd3ecf5);
+for(const[k,x]of[['A',xA],['B',xB]]){
+ const sh=new THREE.Mesh(new THREE.CylinderGeometry(.7,.7,3.6,40,1,true),new THREE.MeshStandardMaterial({color:0xcfe6ef,transparent:true,opacity:.17,roughness:.1,metalness:.1,side:THREE.DoubleSide,depthWrite:false,emissive:0x3fc4dd,emissiveIntensity:0}));add(sh,x,2.8,0);shells[k]=sh;
+ const dm=new THREE.SphereGeometry(.7,32,12,0,Math.PI*2,0,Math.PI/2);
+ const tp=add(new THREE.Mesh(dm,steel),x,4.6,0);tp.scale.y=.5;
+ const bt=add(new THREE.Mesh(new THREE.SphereGeometry(.7,32,12,0,Math.PI*2,Math.PI/2,Math.PI/2),steel),x,1,0);bt.scale.y=.5;
+ for(const y of[1,4.6]){const r=add(new THREE.Mesh(new THREE.TorusGeometry(.72,.05,8,44),steel),x,y,0);r.rotation.x=Math.PI/2}
+ for(const y of[1.08,4.52])add(new THREE.Mesh(new THREE.CylinderGeometry(.68,.68,.03,32),dark),x,y,0);
+ for(let i=0;i<4;i++){const a=i*Math.PI/2+.78;add(new THREE.Mesh(new THREE.CylinderGeometry(.06,.07,1,10),steel),x+Math.cos(a)*.56,.5,Math.sin(a)*.56)}
+ const m=new THREE.InstancedMesh(bg,new THREE.MeshStandardMaterial({roughness:.35,metalness:0}),N),dm2=new THREE.Object3D(),fa=[],va=[];
+ for(let i=0;i<N;i++){const r=.6*Math.sqrt(Math.random()),a=Math.random()*6.283,y=1.15+Math.random()*3.3;dm2.position.set(x+Math.cos(a)*r,y,Math.sin(a)*r);dm2.scale.setScalar(.85+Math.random()*.4);dm2.updateMatrix();m.setMatrixAt(i,dm2.matrix);fa.push((y-1.15)/3.3);va.push(.9+Math.random()*.15)}
+ scene.add(m);beds[k]={m,f:fa,v:va,last:-1};
+ /* gauge */
+ add(new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.14,8),steel),x+.3,2.7,.75).rotation.x=Math.PI/2;
+ const gf=add(new THREE.Mesh(new THREE.CylinderGeometry(.25,.25,.07,28),M(0xf2f4f5,0,.6)),x+.3,2.7,.86);gf.rotation.x=Math.PI/2;
+ const gr=add(new THREE.Mesh(new THREE.TorusGeometry(.25,.025,8,28),dark),x+.3,2.7,.9);
+ const nd=new THREE.Mesh(new THREE.BoxGeometry(.025,.2,.012),M(0xc9483b,0,.5));nd.geometry.translate(0,.09,0);add(nd,x+.3,2.7,.92);needles[k]=nd;
+ TL[k]=lab(['',''],2.3,x,6.75,0,96,256)}
+/* silencers, RO-01 */
+for(const sx of[-1,1]){const s=add(new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.9,20),M(0x5b6a74,.5,.5)),sx*5,1,0);s.rotation.z=Math.PI/2;
+ const c=add(new THREE.Mesh(new THREE.CylinderGeometry(.31,.31,.1,20),dark),sx*5.45,1,0);c.rotation.z=Math.PI/2;lab(['تصريف'],1,sx*5.05,1.75,0)}
+add(new THREE.Mesh(new THREE.BoxGeometry(.4,.4,.4),M(0x6a7a86)),0,5.4,-1);lab(['RO-01'],.8,0,5.95,-1);
+lab(['هواء رطب مضغوط 7.2 bar'],2.3,-4.9,.95,1.6);lab(['هواء جاف'],1.1,6.1,6.45,0);
+/* valves */
+const lamps={};
+function valve(n,x,y,z,ax,dy){const g=new THREE.Group();g.position.set(x,y,z);if(ax==='z')g.rotation.y=Math.PI/2;scene.add(g);
+ const b=new THREE.Mesh(new THREE.SphereGeometry(.2,16,12),steel);b.scale.x=1.4;g.add(b);
+ for(const s of[-1,1]){const fl=new THREE.Mesh(new THREE.CylinderGeometry(.15,.15,.06,16),dark);fl.rotation.z=Math.PI/2;fl.position.x=s*.3;g.add(fl)}
+ const st=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,.3,8),steel);st.position.y=.3;g.add(st);
+ const ac=new THREE.Mesh(new THREE.CylinderGeometry(.14,.14,.28,18),M(0x2c5f8a,.3,.5));ac.position.y=.52;g.add(ac);
+ const lp=new THREE.Mesh(new THREE.SphereGeometry(.075,12,10),new THREE.MeshStandardMaterial({color:0xe74c3c,emissive:0xe74c3c,emissiveIntensity:.7}));lp.position.y=.74;g.add(lp);lamps[n]=lp;
+ lab([n],.8,x,y+dy,z)}
+valve('XV01A',xA,.3,.8,'z',1.15);valve('XV01B',xB,.3,.8,'z',1.15);
+valve('XV03A',-3.3,1,0,'x',1.05);valve('XV04A',-4.0,1,0,'x',1.4);valve('XV03B',3.3,1,0,'x',1.05);valve('XV04B',4.0,1,0,'x',1.4);
+G={scene,cam,R,ctl,seg,beds,needles,shells,TL,lamps,at,view,setKind,KC,paint(k,sat){const b=beds[k];if(Math.abs(sat-b.last)<.003)return;b.last=sat;for(let i=0;i<N;i++){const w=Math.min(1,Math.max(0,(sat-b.f[i])/.06+.5));tmp.copy(dryC).lerp(wetC,w).multiplyScalar(b.v[i]);b.m.setColorAt(i,tmp)}b.m.instanceColor.needsUpdate=true}};
+}
+function frame(dt){
+ if(!G)return;
+ for(const id in G.seg){const s=G.seg[id];if(!s.P.visible)continue;s.off=(s.off+dt*1.1)%s.len;const pos=s.g.attributes.position,col=s.g.attributes.color,sp=s.len/s.n;
+  for(let i=0;i<s.n;i++){let d=(s.off+i*sp)%s.len;if(s.rev)d=s.len-d;G.at(s,d).toArray(pos.array,i*3);
+   if(s.kind==='grad'){G.KC.wet.clone().lerp(G.KC.dry,d/s.len).toArray(col.array,i*3)}}
+  pos.needsUpdate=true;if(s.kind==='grad')col.needsUpdate=true}
+ G.ctl.update();G.R.render(G.scene,G.cam);
+}
+function upd3d(p,sat,pres,o,A,Y){
+ const fl=(id,on,k,rev)=>{const s=G.seg[id];s.P.visible=!!on;if(k&&s.kind!==k)G.setKind(s,k);if(rev!==undefined)s.rev=rev};
+ for(const k of['A','B']){G.paint(k,sat[k]);G.needles[k].rotation.z=(135-pres[k]/8*270)*Math.PI/180;G.shells[k].material.emissiveIntensity=pres[k]/7.2*.35;
+  const ls=['البرج '+(k==='A'?'أ':'ب')+' — '+(k===dry?'تجفيف':'تجديد'),f(pres[k])+' bar'];const tl=G.TL[k];if(tl.ls.join()!==ls.join())tl.set(ls)}
+ for(const n in o){const c=o[n]?0x2ecc71:0xe74c3c,m=G.lamps[n].material;m.color.setHex(c);m.emissive.setHex(c)}
+ fl('in0',1);fl('in1',dry==='B'||p===6);fl('inA',dry==='A'||p===6);fl('inB',dry==='B'||p===6);
+ fl('oA',A);fl('oB',!A);fl('d1',A,'dry',!A);fl('d2',1);
+ fl('br',p===3,'dry',!A);
+ for(const k of['A','B']){
+  if(k===dry)fl('n'+k,1,'grad',false);
+  else if(p===2)fl('n'+k,1,'wet',true);else if(p===3)fl('n'+k,1,'dry',true);else if(p===5)fl('n'+k,1,'wet',false);else fl('n'+k,0);
+  fl('g'+k,k===Y&&p===3,'dry',true)}
+ fl('eA1',Y==='A'&&o.XV03A);fl('eA2',Y==='A'&&o.XV03A&&o.XV04A);fl('eB1',Y==='B'&&o.XV03B);fl('eB2',Y==='B'&&o.XV03B&&o.XV04B);
+}
+/* ---------- state + panel ---------- */
+$('bar').innerHTML=[[15,'var(--p2)'],[210,'var(--p3)'],[68,'var(--p5)'],[2,'var(--p6)']].map(([w,c])=>`<i style="width:${w/H*100}%;background:${c}"></i>`).join('')+'<span class="mk" id="mk"></span>';
+$('st').innerHTML=ST.map(s=>`<li><button data-g="${s.go}" id="s${s.n}"><span class="n" style="background:${s.c}">${s.n}</span><span>${s.t}<small>${s.s}</small></span></button></li>`).join('');
+$('st').onclick=e=>{const b=e.target.closest('button');if(b){t=+b.dataset.g;draw()}};
+$('sp').innerHTML=[1,10,30,100].map(v=>`<button data-v="${v}">×${v}</button>`).join('');
+$('sp').onclick=e=>{const b=e.target.closest('button');if(b){speed=+b.dataset.v;ui()}};
+$('cm').innerHTML=[['منظور',[7,6.5,13.5]],['أمامي',[0,3.5,15]],['علوي',[0,17,3]],['جانبي',[15,4,1]]].map(([n,v])=>`<button data-v="${v}">${n}</button>`).join('');
+$('cm').onclick=e=>{const b=e.target.closest('button');if(b&&G)G.view(...b.dataset.v.split(',').map(Number))};
+$('pp').onclick=()=>{play=!play;ui()};
+$('rs').onclick=()=>{t=0;dry='B';draw()};
+function ui(){$('pp').textContent=play?'إيقاف مؤقت':'تشغيل';[...$('sp').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===speed))}
+function draw(){
+const p=ph(t),[sx,sy]=sats(t),A=dry==='A',Y=A?'B':'A',pr=pY(t);
+const sat={A:A?sx:sy,B:A?sy:sx},pres={A:A?7.2:pr,B:A?pr:7.2};
+const o={XV01A:0,XV01B:0,XV03A:0,XV04A:0,XV03B:0,XV04B:0};
+o['XV01'+dry]=1;if(p===6)o['XV01'+Y]=1;o['XV03'+Y]=p<=3?1:0;o['XV04'+Y]=p===3?1:0;
+if(G)upd3d(p,sat,pres,o,A,Y);
+const tx=TXT[p];$('now').textContent=tx[0];$('desc').textContent=tx[1];
+const dp=-48+8*sx;$('dp').textContent=f(dp);$('dp').style.color=dp>-40?'var(--bad)':'';
+$('tm').textContent=fmt(t)+' / '+fmt(H);
+$('sx').textContent=Math.round(sx*100)+'%';$('sy').textContent=Math.round(sy*100)+'%';
+$('sxl').textContent='تشبع جل البرج '+(A?'أ':'ب')+' (يجفف)';$('syl').textContent='تشبع جل البرج '+(A?'ب':'أ')+' (يتجدد)';
+$('mk').style.left=`calc(${t/H*100}% - 1px)`;
+const act={2:p===2,3:p===3,4:p===3,5:p===5,6:p===6};
+ST.forEach(s=>{const b=$('s'+s.n);b.classList.toggle('act',!!act[s.n]);b.classList.toggle('base',s.n===1)});
+}
+function tick(ts){
+ if(!last)last=ts;const dt=Math.min(.1,(ts-last)/1000);last=ts;
+ if(play){t+=dt*speed;while(t>=H){t-=H;dry=dry==='A'?'B':'A'}draw()}
+ frame(dt);requestAnimationFrame(tick);
+}
+try{init3d()}catch(e){G=null;$('cv').insertAdjacentHTML('afterbegin','<p style="inset:0;display:grid;place-items:center">تعذر تشغيل العرض ثلاثي الأبعاد على هذا الجهاز.</p>')}
+ui();draw();requestAnimationFrame(tick);
+</script>
+</body>
+</html>
